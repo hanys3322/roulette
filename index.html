@@ -246,6 +246,21 @@
     });
     syncResolutionButtons();
 
+    
+    // 배속 선택 버튼
+    const speedButtons = document.querySelectorAll('.btn-speed');
+    const syncSpeedButtons = () => {
+      const current = window.roulette.getSpeed();
+      speedButtons.forEach((btn) => btn.classList.toggle('active', Number(btn.dataset.speed) === current));
+    };
+    speedButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.roulette.setSpeed(Number(btn.dataset.speed));
+        syncSpeedButtons();
+      });
+    });
+    syncSpeedButtons();
+
     document.querySelector('#chkSkill').addEventListener('change', (e) => {
       window.options.useSkills = e.target.matches(':checked');
     });
@@ -408,6 +423,18 @@
           <button class="btn-resolution" data-resolution="default" data-trans>Default</button>
           <button class="btn-resolution" data-resolution="high">High</button>
           <button class="btn-resolution" data-resolution="ultra">Ultra</button>
+        </div>
+      </div>
+        <div class="row">
+        <label>
+          <span>⏩ 배속</span>
+        </label>
+        <div class="btn-group speed-group">
+          <button class="btn-speed" data-speed="1">1x</button>
+          <button class="btn-speed" data-speed="1.5">1.5x</button>
+          <button class="btn-speed" data-speed="2">2x</button>
+          <button class="btn-speed" data-speed="2.5">2.5x</button>
+          <button class="btn-speed" data-speed="3">3x</button>
         </div>
       </div>
     </div>
