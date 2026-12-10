@@ -44,7 +44,7 @@ export class Roulette extends EventTarget {
 
   private _updateInterval = 10;
   private _timeScale = 1;
-  private _speed = 1;
+  private _speed = 3;
 
   private _winners: Marble[] = [];
   private _particleManager = new ParticleManager();
